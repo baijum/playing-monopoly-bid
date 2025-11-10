@@ -1,0 +1,633 @@
+\documentclass[12pt,a5paper,twoside]{scrartcl}
+
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fontawesome5}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shadows.blur,patterns.meta,calc}
+\usepackage{hyperref}
+\usepackage[automark]{scrlayer-scrpage}
+\usepackage[explicit]{titlesec}
+\usepackage{fontspec}
+\usepackage{lettrine}
+
+\definecolor{MintCream}{HTML}{F5FFFA}
+\definecolor{PropertyBlue}{HTML}{2F80ED}
+\definecolor{MoneyGreen}{HTML}{27AE60}
+\definecolor{WildPurple}{HTML}{9B51E0}
+\definecolor{StealRed}{HTML}{EB5757}
+\definecolor{DrawGold}{HTML}{F2C94C}
+\definecolor{NopeBlack}{HTML}{333333}
+\definecolor{SectionTeal}{HTML}{2D9CDB}
+\definecolor{SectionAmber}{HTML}{F2994A}
+\definecolor{CoverViolet}{HTML}{6C63FF}
+\definecolor{CoverMagenta}{HTML}{BB6BD9}
+
+\setmainfont{texgyrepagella-regular.otf}[
+  Path = /usr/local/texlive/2024/texmf-dist/fonts/opentype/public/tex-gyre/,
+  BoldFont = texgyrepagella-bold.otf,
+  ItalicFont = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+  Ligatures = TeX
+]
+\setsansfont{texgyreheros-regular.otf}[
+  Path = /usr/local/texlive/2024/texmf-dist/fonts/opentype/public/tex-gyre/,
+  BoldFont = texgyreheros-bold.otf,
+  ItalicFont = texgyreheros-italic.otf,
+  BoldItalicFont = texgyreheros-bolditalic.otf,
+  Ligatures = TeX,
+  Scale = MatchLowercase
+]
+\newfontfamily\DisplayFont{texgyrepagella-regular.otf}[
+  Path = /usr/local/texlive/2024/texmf-dist/fonts/opentype/public/tex-gyre/,
+  BoldFont = texgyrepagella-bold.otf,
+  ItalicFont = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+  Ligatures = TeX
+]
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\newcommand{\displayfont}{\DisplayFont}
+\newcommand{\displayheadline}[1]{{\displayfont\bfseries #1}}
+\newcommand{\DropCap}[2]{\lettrine[lines=3,lhang=.1,loversize=.25]{\textcolor{PropertyBlue!85}{\DisplayFont #1}}{#2}}
+
+\geometry{
+  top=18mm,
+  bottom=18mm,
+  inner=16mm,
+  outer=16mm
+}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  urlcolor=MidnightBlue,
+  citecolor=MidnightBlue
+}
+
+\tcbset{
+  colback=Gray!5,
+  colframe=Gray!60,
+  boxrule=0.6pt,
+  arc=3pt
+}
+
+\newtcolorbox{callouttip}{
+  colback=MintCream,
+  colframe=SeaGreen,
+  title={\faLightbulb[regular]~House Rule Recommendation},
+  fonttitle=\bfseries
+}
+
+\newcommand{\iconObjective}{\faIcon{bullseye}}
+\newcommand{\iconPlayers}{\faIcon{users}}
+\newcommand{\iconTime}{\faIcon{stopwatch}}
+\newcommand{\iconMoney}{\faIcon{money-bill-wave}}
+\newcommand{\iconAction}{\faIcon{bolt}}
+\newcommand{\iconWild}{\faIcon{chess-knight}}
+\newcommand{\iconSteal}{\faIcon{user-secret}}
+\newcommand{\iconDrawTwo}{\faIcon{sync-alt}}
+\newcommand{\iconNope}{\faIcon{ban}}
+\newcommand{\iconDeals}{\faIcon{handshake}}
+\newcommand{\iconSafe}{\faIcon{shield-alt}}
+\newcommand{\iconReshuffle}{\faIcon{history}}
+\newcommand{\iconHand}{\faIcon{hand-paper}}
+\newcommand{\CardWidth}{4.5cm}
+\newcommand{\CardHeight}{6.8cm}
+
+\tikzset{
+  monobase/.style={
+    rounded corners=6pt,
+    line width=0.8pt,
+    font=\sffamily,
+    minimum width=\CardWidth,
+    minimum height=\CardHeight
+  },
+  monotitle/.style={
+    font=\bfseries\sffamily\large,
+    text width=\dimexpr\CardWidth-1cm\relax,
+    align=center
+  },
+  monosubtitle/.style={
+    font=\sffamily\scriptsize,
+    text width=\dimexpr\CardWidth-1cm\relax,
+    align=center
+  },
+  monosigil/.style={
+    font=\bfseries\sffamily\Large,
+    circle,
+    minimum size=1.1cm,
+    draw=white,
+    inner sep=1pt,
+    line width=0.6pt
+  }
+}
+
+\newcommand{\SectionDivider}[4]{%
+  \clearpage
+  \updatepagefooter{#2}{#1}{#4}%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \colorlet{dividerStart}{#4!95}%
+    \colorlet{dividerEnd}{#4!65}%
+    \colorlet{dividerAccent}{#4!30}%
+    \path[shade, left color=dividerStart, right color=dividerEnd] (current page.north west) rectangle (current page.south east);
+    \path[fill=dividerAccent, opacity=0.35] (current page.north west) -- ++(0,-\paperheight) -- ++(1.2cm,0) -- ++(0,\paperheight) -- cycle;
+    \path[fill=white, opacity=0.08] ([xshift=-1.0cm]current page.north east) -- ++(0,-\paperheight) -- ++(1.4cm,0) -- ++(0,\paperheight) -- cycle;
+  \end{tikzpicture}%
+  \vspace*{3.2cm}
+  \begin{center}
+    {\displayfont\fontsize{36}{40}\selectfont\color{white}{#1}\par}
+    \vspace{1.2em}
+    {\fontsize{16}{22}\selectfont\textcolor{white!92}{#3}\par}
+    \vspace{2.2em}
+    {\fontsize{52}{0}\selectfont\textcolor{white}{#2}}
+  \end{center}
+  \vfill
+  \clearpage
+}
+
+\newcommand{\FrontCover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+      \path[shade, left color=CoverViolet!98, right color=CoverMagenta!90] (current page.north west) rectangle (current page.south east);
+      \path[fill=DrawGold!45, opacity=0.45] ([xshift=-1.55cm]current page.north east) -- ++(0,-\paperheight) -- ++(1.55cm,0) -- ++(0,\paperheight) -- cycle;
+      \path[fill=white, opacity=0.05] (current page.south west) -- ++(\paperwidth,0) -- ++(0,1.8cm) -- ++(-\paperwidth,0) -- cycle;
+    \end{tikzpicture}
+    \vspace*{3.6cm}
+    \begin{center}
+      {\displayfont\fontsize{44}{48}\selectfont\color{white}{Monopoly Bid}\par}
+      \vspace{0.8em}
+      {\fontsize{18}{24}\selectfont\textcolor{white!90}{Premium Host \& Player Guide}\par}
+      \vspace{3em}
+      {\fontsize{60}{0}\selectfont\textcolor{white}{\faIcon{chess-king}}}
+    \end{center}
+    \vfill
+    \hfill{\color{white!80}\Large\faIcon{calendar-alt}\ \today\par}
+  \end{titlepage}
+}
+
+\newcommand{\BackCover}{%
+  \clearpage
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \path[shade, left color=CoverMagenta!85, right color=CoverViolet!92] (current page.north west) rectangle (current page.south east);
+    \path[fill=DrawGold!35, opacity=0.4] (current page.north west) -- ++(\paperwidth,0) -- ++(0,-1.6cm) -- ++(-\paperwidth,0) -- cycle;
+    \path[fill=white, opacity=0.05] ([xshift=-1.3cm]current page.north east) -- ++(0,-\paperheight) -- ++(1.3cm,0) -- ++(0,\paperheight) -- cycle;
+  \end{tikzpicture}
+  \vspace*{3.5cm}
+  \begin{center}
+    {\displayfont\fontsize{28}{32}\selectfont\color{white}{Thank You for Playing}}\par
+    \vspace{1.5em}
+    {\large\textcolor{white!90}{Bring bold auctions and fair play to every table.}}\par
+    \vspace{2.2em}
+    {\Huge\textcolor{white}{\faIcon{dice}}}
+  \end{center}
+  \vfill
+  {\color{white!80}\footnotesize\setlength{\parskip}{0.4em}%
+  Printed locally on 120\,gsm matte stock.\\
+  Designed for the Monopoly Bid community by your Host.\par}
+  \clearpage
+}
+\newcommand{\sectionbgcolor}{\ifodd\value{section}PropertyBlue!85\else WildPurple!85\fi}
+
+\titleformat{\section}[block]
+  {\displayfont\Large}
+  {}
+  {0pt}
+  {\colorbox{\sectionbgcolor}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\displayfont\color{white}\thesection\quad #1}}}
+  [\vspace{0.7\baselineskip}]
+
+\titleformat{\subsection}[block]
+  {\sffamily\bfseries\large\color{StealRed!80}}
+  {\textcolor{StealRed!80}{\thesubsection}}
+  {0.6em}
+  {#1}
+  [\vspace{0.3\baselineskip}]
+
+\titleformat{\paragraph}[runin]
+  {\sffamily\bfseries\color{SectionAmber!80}}
+  {}
+  {0pt}
+  {#1}
+  []
+\titlespacing*{\paragraph}{0pt}{0.8\baselineskip}{0.5em}
+
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\sffamily\small}
+\renewcommand*{\pnumfont}{\sffamily\bfseries\color{NopeBlack}}
+\KOMAoptions{headwidth=text}
+\setlength{\footheight}{21pt}
+\setlength{\footskip}{24pt}
+
+\newcommand{\currentfooticon}{\faIcon{book-open}}
+\newcommand{\currentfootlabel}{Monopoly Bid Guide}
+\newcommand{\currentfootcolor}{PropertyBlue}
+\newcommand{\updatepagefooter}[3]{%
+  \gdef\currentfooticon{#1}%
+  \gdef\currentfootlabel{#2}%
+  \gdef\currentfootcolor{#3}%
+}
+
+\ofoot{%
+  \begingroup
+  \colorlet{footfill}{\currentfootcolor!18}%
+  \colorlet{footframe}{\currentfootcolor!75}%
+  \colorlet{foottext}{\currentfootcolor!90}%
+  \tikz[baseline=(B.base)]{
+    \node[fill=footfill,draw=footframe,rounded corners=4pt,inner sep=3pt,outer sep=3pt] (B)
+      {\textcolor{foottext}{\currentfooticon}\;
+       \textcolor{NopeBlack}{\currentfootlabel}\;\textcolor{NopeBlack}{\textbf{\thepage}}};
+  }%
+  \endgroup
+}
+\cfoot{}
+\ifoot{}
+\updatepagefooter{\faIcon{book-open}}{Monopoly Bid Guide}{PropertyBlue}
+
+\AddToHook{shipout/background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begingroup
+    \colorlet{pageTop}{\currentfootcolor!18}%
+    \colorlet{pageBand}{\currentfootcolor!12}%
+    \colorlet{pageGlow}{\currentfootcolor!8}%
+    \fill[pageTop] (current page.north west) rectangle ([yshift=-1.2cm]current page.north east);
+    \ifodd\value{page}
+      \fill[pageBand] ([xshift=-0.9cm]current page.north east) rectangle (current page.south east);
+      \fill[pageGlow, opacity=0.35] ([xshift=-1.35cm]current page.north east) -- ++(0,-\paperheight) -- ++(0.45cm,0) -- ++(0,\paperheight) -- cycle;
+    \else
+      \fill[pageBand] (current page.north west) rectangle ([xshift=0.9cm]current page.south west);
+      \fill[pageGlow, opacity=0.35] ([xshift=0.9cm]current page.north west) -- ++(0,-\paperheight) -- ++(0.45cm,0) -- ++(0,\paperheight) -- cycle;
+    \fi
+    \endgroup
+  \end{tikzpicture}%
+}
+
+\newcommand{\PropertyCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=PropertyBlue!6, bottom color=PropertyBlue!24, draw=PropertyBlue, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \path[pattern={Lines[angle=45,distance=6pt]}, pattern color=white, opacity=0.08] ($(card.north west)+(0.15cm,-0.2cm)$) rectangle ($(card.center)+(1.75cm,-1.3cm)$);
+    \node[monotitle, text=PropertyBlue, anchor=north] at ([yshift=-0.55cm]card.north) {Dark Blue Property};
+    \node[draw=PropertyBlue, shade, top color=PropertyBlue!80, bottom color=PropertyBlue!60, minimum width=\dimexpr\CardWidth-1cm\relax, minimum height=0.75cm, rounded corners=3pt] (stripe) at ([yshift=-1.6cm]card.north) {};
+    \node[monosubtitle, text=white] at (stripe.center) {Rent: \$8M when set complete};
+    \node[monosubtitle, text=PropertyBlue!80!black, anchor=west, text width=\dimexpr\CardWidth-1.2cm\relax] at ([xshift=0.4cm,yshift=0.95cm]card.south west) {Complete both cards to lock the set and protect it from \texttt{Steal}.};
+    \node[monosubtitle, text=PropertyBlue!80!black, anchor=west] at ([xshift=0.4cm,yshift=0.35cm]card.south west) {\textbf{Set Size: 2}};
+    \node[draw=PropertyBlue, fill=white, rounded corners=2pt, minimum width=0.9cm, minimum height=0.55cm] at ($(stripe.south)+(-1.2cm,-0.45cm)$) {};
+    \node[draw=PropertyBlue, fill=white, rounded corners=2pt, minimum width=0.9cm, minimum height=0.55cm] at ($(stripe.south)+(1.2cm,-0.45cm)$) {};
+  \end{tikzpicture}%
+}
+
+\newcommand{\MoneyCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=MoneyGreen!8, bottom color=MoneyGreen!24, draw=MoneyGreen, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \path[pattern={Dots[distance=4pt,radius=0.5pt]}, pattern color=white, opacity=0.08] ($(card.north east)+(-0.4cm,-0.4cm)$) rectangle ($(card.center)+(-1.6cm,-1.4cm)$);
+    \node[monotitle, text=MoneyGreen, anchor=north] at ([yshift=-0.55cm]card.north) {Money Card};
+    \node[font=\bfseries\sffamily\Huge, text=MoneyGreen] at ($(card.center)+(0,0.5cm)$) {\$5M};
+    \node[font=\Large, text=MoneyGreen] at ($(card.center)+(0,-0.4cm)$) {\faIcon{money-bill-wave}};
+    \node[monosubtitle, text=MoneyGreen!75!black, anchor=west, text width=\dimexpr\CardWidth-1.2cm\relax] at ([xshift=0.4cm,yshift=0.95cm]card.south west) {Bid face-down during auctions---if you lose, this card returns to your hand.};
+    \node[monosubtitle, text=MoneyGreen!75!black, anchor=west] at ([xshift=0.4cm,yshift=0.35cm]card.south west) {\textbf{Keep hidden until the reveal.}};
+  \end{tikzpicture}%
+}
+
+\newcommand{\WildCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=WildPurple!10, bottom color=WildPurple!26, draw=WildPurple, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \path[pattern={Lines[angle=135,distance=7pt]}, pattern color=white, opacity=0.08] ($(card.north west)+(0.25cm,-0.3cm)$) rectangle ($(card.center)+(1.65cm,-1.3cm)$);
+    \node[monotitle, text=WildPurple, anchor=north] at ([yshift=-0.55cm]card.north) {Wild Card};
+    \node[font=\Huge, text=WildPurple!85!black] at ($(card.center)+(0,0.35cm)$) {\iconWild};
+    \node[monosubtitle, text=WildPurple!80!black, text width=\dimexpr\CardWidth-1.2cm\relax] at ($(card.center)+(0,-0.6cm)$) {\centering Declare any color set when you play this.};
+    \node[monosubtitle, text=WildPurple!80!black, anchor=west] at ([xshift=0.4cm,yshift=0.9cm]card.south west) {\textbf{Lock-In:} Once placed, its color cannot change.};
+  \end{tikzpicture}%
+}
+
+\newcommand{\StealCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=StealRed!8, bottom color=StealRed!24, draw=StealRed, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \path[pattern={Lines[angle=160,distance=5pt]}, pattern color=white, opacity=0.07] ($(card.north east)+(-0.25cm,-0.3cm)$) rectangle ($(card.center)+(-1.7cm,-1.4cm)$);
+    \node[monotitle, text=StealRed, anchor=north] at ([yshift=-0.55cm]card.north) {Steal Card};
+    \node[font=\Huge, text=StealRed!85!black] at ($(card.center)+(0,0.4cm)$) {\iconSteal};
+    \node[monosubtitle, text=StealRed!80!black, text width=\dimexpr\CardWidth-1.2cm\relax] at ($(card.center)+(0,-0.6cm)$) {\centering Take one property from an opponent's incomplete set.};
+    \node[monosubtitle, text=StealRed!80!black, anchor=west] at ([xshift=0.4cm,yshift=0.9cm]card.south west) {\textbf{Timing:} Play only during your Phase 2.};
+  \end{tikzpicture}%
+}
+
+\newcommand{\DrawTwoCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=DrawGold!15, bottom color=DrawGold!32, draw=DrawGold!70!black, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \node[monotitle, text=DrawGold!80!black, anchor=north] at ([yshift=-0.55cm]card.north) {Draw 2};
+    \node[font=\Huge, text=DrawGold!70!black] at ($(card.center)+(0,0.35cm)$) {\iconDrawTwo};
+    \node[monosubtitle, text=DrawGold!80!black, text width=\dimexpr\CardWidth-1.2cm\relax] at ($(card.center)+(0,-0.6cm)$) {\centering Draw two cards immediately from the Draw Deck.};
+    \node[monosubtitle, text=DrawGold!80!black, anchor=west] at ([xshift=0.4cm,yshift=0.9cm]card.south west) {\textbf{Tempo:} Refill money or actions before the auction.};
+  \end{tikzpicture}%
+}
+
+\newcommand{\NopeCardIllustration}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(card.center)]
+    \node[monobase, shade, top color=NopeBlack!80, bottom color=NopeBlack!95, draw=NopeBlack, blur shadow={shadow blur steps=7, shadow opacity=0.32, shadow xshift=0.2cm, shadow yshift=-0.2cm}] (card) {};
+    \path[pattern={Dots[distance=4pt,radius=0.45pt]}, pattern color=white, opacity=0.08] ($(card.north west)+(0.25cm,-0.25cm)$) rectangle ($(card.center)+(1.6cm,-1.45cm)$);
+    \node[monotitle, text=white, anchor=north] at ([yshift=-0.55cm]card.north) {Nope!};
+    \node[font=\Huge, text=white] at ($(card.center)+(0,0.4cm)$) {\iconNope};
+    \node[monosubtitle, text=white, text width=\dimexpr\CardWidth-1.2cm\relax] at ($(card.center)+(0,-0.6cm)$) {\centering Cancel the most recent action card played.};
+    \node[monosubtitle, text=white, anchor=west] at ([xshift=0.4cm,yshift=0.9cm]card.south west) {\textbf{Stackable:} Chains of Nope! can continue until uncontested.};
+  \end{tikzpicture}%
+}
+
+
+\title{\vspace{-1.5em}Monopoly Bid Game Manual\\[0.3em]\large A Complete Booklet for Hosts and Players}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\FrontCover
+\updatepagefooter{\faIcon{list}}{Contents}{DrawGold}
+\tableofcontents
+\cleardoublepage
+
+\SectionDivider{Game Overview}{\faIcon{info-circle}}{Bid, block, and build your path to victory.}{PropertyBlue}
+\section{Game Overview}
+
+\DropCap{W}{elcome to Monopoly Bid, a fast-paced, high-stakes game where luck, strategy, and shrewd bidding combine for a thrilling card experience. Players compete in auctions to collect property sets, using Money Cards to outbid rivals and powerful Action Cards to change the course of play. This booklet walks you through every rule---from setup to final victory.}
+
+\begin{itemize}[leftmargin=2.5em,labelsep=0.6em]
+  \item[\iconObjective] \textbf{Game Objective:} Be the first player to collect three complete property sets.
+  \item[\iconPlayers] \textbf{Player Count:} Monopoly Bid plays best with 2 to 5 competitors.
+  \item[\iconTime] \textbf{Playing Time:} Expect a quick, engaging session lasting roughly 15--20 minutes.
+\end{itemize}
+
+\SectionDivider{Game Components}{\faIcon{layer-group}}{Know every card before the first auction.}{WildPurple}
+\section{Game Components}
+
+\DropCap{U}{nderstanding the different card types in Monopoly Bid is the first step toward strategic success. Knowing what's in the decks---and what might be in your opponents' hands---gives you a crucial edge when the bidding begins.}
+
+\subsection{The Property Deck}
+
+Property cards have distinctive blue backs and form their own separate deck. Each card displays the property color and a number in the lower corner. This number indicates how many cards are needed to complete a full set of that color. The deck contains exactly enough cards to form one complete set of each color; Figure~\ref{fig:property-card} highlights the standard layout and set indicator pips.
+
+\begin{figure}[ht]
+  \centering
+  \PropertyCardIllustration
+  \caption{Representative property card showing the color band, rent reminder, and set-size markers.}
+  \label{fig:property-card}
+\end{figure}
+
+\subsection{The Draw Deck}
+
+This is the main deck of the game and contains two types of cards: Money and Action cards.
+
+\begin{itemize}[leftmargin=2.5em,labelsep=0.6em]
+  \item[\iconMoney] \textbf{Money Cards:} The exclusive currency for auctions, in denominations from one to five.
+  \item[\iconAction] \textbf{Action Cards:} Powerful, game-changing abilities available in four variants.
+\end{itemize}
+
+\begin{center}
+\begin{tabularx}{0.92\linewidth}{@{}c X@{}}
+\toprule
+\textbf{Icon} & \textbf{Action Card Effect} \\
+\midrule
+\iconWild & \textbf{Wild.} Play into your property collection and declare any color you need. \emph{Crucial Rule:} Once declared, its color can never change. \\
+\iconDrawTwo & \textbf{Draw 2.} Immediately draw two cards from the top of the Draw Deck. \\
+\iconSteal & \textbf{Steal.} Take any single property card (including a Wild) from another player's \emph{incomplete} set. \emph{Limitation:} Completed sets are protected. \\
+\iconNope & \textbf{Nope!} Cancel any Action Card just played. `Nope!' cards can even cancel other `Nope!' cards, creating dramatic card battles. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Figure~\ref{fig:draw-deck-cards} showcases the functional differences between the Money cards and the four Action cards you can draw each turn.
+
+\begin{figure}[ht]
+  \centering
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \MoneyCardIllustration\\[0.4em]
+    \small Money
+  \end{minipage}\hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \WildCardIllustration\\[0.4em]
+    \small Wild
+  \end{minipage}\hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \StealCardIllustration\\[0.4em]
+    \small Steal
+  \end{minipage}\hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \DrawTwoCardIllustration\\[0.4em]
+    \small Draw 2
+  \end{minipage}\hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \NopeCardIllustration\\[0.4em]
+    \small Nope!
+  \end{minipage}
+  \caption{Representative Money and Action cards from the Draw Deck.}
+  \label{fig:draw-deck-cards}
+\end{figure}
+
+\begin{tcolorbox}[enhanced, breakable, colback=WildPurple!8, colframe=WildPurple!60!black, boxrule=0.6pt,
+  title={\faLightbulb[regular]\ Strategy in Practice}, left=1.2em, right=1.2em, top=0.6em, bottom=0.6em]
+\begin{itemize}[leftmargin=1.9em,labelsep=0.6em]
+  \item \textbf{Money Cards:} Mix denominations (Figure~\ref{fig:draw-deck-cards}) so you can pivot between aggressive bids and subtle bluffs without revealing how much value you still hold.
+  \item \textbf{Wild Card:} Use the Wild (Figure~\ref{fig:draw-deck-cards}) to close out a vulnerable set on the turn you intend to win; once locked, opponents must rely on auctions to stop you.
+  \item \textbf{Steal Card:} Steal cards (Figure~\ref{fig:draw-deck-cards}) shine when you disrupt an opponent's nearly-complete set, forcing them to waste time rebuilding before you start the next auction.
+  \item \textbf{Draw 2:} Fire off Draw~2 (Figure~\ref{fig:draw-deck-cards}) early in your hosting turn to restock both money and actions, giving you more ways to sculpt the upcoming auction.
+  \item \textbf{Nope! Card:} Guard your Nope! (Figure~\ref{fig:draw-deck-cards}) for the plays that decide the game---stopping a Steal or Wild at the right moment often matters more than blocking smaller tempo swings.
+\end{itemize}
+\end{tcolorbox}
+
+\SectionDivider{Game Setup}{\faIcon{tools}}{Shuffles, stacks, and seatings for a crisp start.}{MoneyGreen}
+\section{Game Setup}
+
+\DropCap{G}{etting Monopoly Bid to the table is quick and simple. Follow these steps and you'll be ready to start the first auction in minutes.}
+
+\begin{enumerate}[leftmargin=2.2em,labelsep=0.8em]
+  \item \textbf{Separate the Decks.} Shuffle the blue-backed Property Cards to form the \emph{Property Pile}. Shuffle the Money and Action Cards together to create the \emph{Draw Pile}.
+  \item \textbf{Create a Discard Area.} Reserve space beside the Draw Pile for used Money and Action cards.
+  \item \textbf{Deal Initial Hands.} Give each player five cards from the Draw Deck. Players may look at their cards but must keep them hidden.
+  \item \textbf{Check for Money (Mulligan Rule).} If a player draws no Money Cards, they must reveal, discard, and draw a fresh hand of five cards.
+  \item \textbf{Choose the Auction Host.} The youngest player becomes the first host. Play proceeds clockwise afterward.
+\end{enumerate}
+
+\SectionDivider{The Turn Sequence}{\faIcon{sync-alt}}{Host flow and player actions in perfect rhythm.}{SectionTeal}
+\section{The Turn Sequence}
+
+\DropCap{P}{lay progresses in rounds. Each round, one player serves as the Auction Host and takes the following phases in order:}
+
+\begin{enumerate}[leftmargin=2.2em,labelsep=0.8em]
+  \item \textbf{Phase 1: Everyone Draws.} At the start of the host's turn, every player draws one card from the Draw Deck and adds it to their hand.
+  \item \textbf{Phase 2: Host Plays Action Cards (Optional).} The host may play any number of Action Cards, one at a time. This is the only window (aside from `Nope!') when Action Cards are permitted.
+  \item \textbf{Phase 3: Hold the Auction.} Flip the top card of the Property Pile to begin the blind auction for that property.
+\end{enumerate}
+
+\SectionDivider{The Heart of the Game: The Blind Auction}{\faIcon{gavel}}{Nerve, money, and timing decide each property.}{StealRed}
+\section{The Heart of the Game: The Blind Auction}
+
+\DropCap{T}{he blind auction is the thrilling center of Monopoly Bid. It demands risk-taking, bluffing, and sharp money management you cannot observe in opponents' hands.}
+
+\subsection{Preparation \& Bidding}
+
+After the property is revealed, every player secretly chooses how much money to commit. Select the exact Money Cards you'll use and hold them ready. You may also choose to bid zero by selecting no cards.
+
+\subsection{The Reveal (``1, 2, 3, Bid!'')}
+
+The host counts down, ``1, 2, 3, Bid!'' All bidding players simultaneously lay their chosen Money Cards face-up. No changes or take-backs are allowed after the reveal.
+
+\subsection{Resolving the Auction}
+
+The highest bid wins the property. Resolve the outcome using Table~\ref{tab:auction-outcomes}.
+
+\begin{table}[h]
+\caption{Auction Outcomes}\label{tab:auction-outcomes}
+\centering
+\begin{tabularx}{0.9\linewidth}{@{}p{0.38\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Highest Bidder Wins} & Takes the Property Card, adds it face-up to their collection, and discards the Money Cards used. \\
+\midrule
+\textbf{All Other Bidders} & Retrieve their bid money back into hand. Money is only spent when you win a bid. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Special Auction Outcomes}
+
+\begin{itemize}[leftmargin=2.2em,labelsep=0.6em]
+  \item \textbf{Tie for Highest Bid.} Everyone reclaims their money, the property goes to the bottom of the Property Pile, and the host immediately reveals the next card for a new auction.
+  \item \textbf{No Bids Submitted.} The property goes to the bottom of the Property Deck, the host's turn ends, and play passes left.
+\end{itemize}
+
+\SectionDivider{The Action Cards: Tools of the Trade}{\faIcon{magic}}{Break the rules so you can win the game.}{WildPurple}
+\section{The Action Cards: Tools of the Trade}
+
+\DropCap{A}{ction cards grant the host tactical flexibility and dramatic swings. Use them wisely before the auction starts.}
+
+\SectionDivider{Special Rules \& Clarifications}{\faIcon{balance-scale}}{House adjustments that keep play sharp.}{SectionAmber}
+\section{Special Rules \& Clarifications}
+
+\DropCap{K}{eep these guidelines in mind to ensure smooth, dispute-free play.}
+
+\begin{itemize}[leftmargin=2.5em,labelsep=0.6em]
+  \item[\iconDeals] \textbf{Player Deals \& Trading.} Players may negotiate, trade, or even gift property cards at any time, including outside their turn, provided the cards come from incomplete sets.
+  \item[\iconSafe] \textbf{Completed Sets are Safe.} Once completed, a property set is permanently protected. It cannot be stolen or traded away.
+  \item[\iconReshuffle] \textbf{Running Out of Cards.} If the Draw Deck empties, shuffle the Discard Pile thoroughly to form a new Draw Deck.
+  \item[\iconHand] \textbf{Hand Size.} There is no maximum number of cards a player may hold.
+\end{itemize}
+
+\begin{callouttip}
+Decide before the first auction whether trading is permitted. For brisk, cutthroat games, many groups enjoy adopting a \textbf{``No Trading''} variant.
+\end{callouttip}
+
+\SectionDivider{Winning the Game}{\faIcon{trophy}}{Close the third set and raise the trophy.}{MoneyGreen}
+\section{Winning the Game}
+
+\DropCap{V}{ictory is immediate for the first player who assembles three complete property sets.}
+
+\begin{itemize}[leftmargin=2.5em,labelsep=0.6em]
+  \item Only the current host can finish a third set during Phase~2 by playing a \texttt{Wild} or \texttt{Steal} card.
+  \item Any non-host may win instantly by completing a third set via auction success (Phase~3) or a trade at any time.
+\end{itemize}
+
+As soon as a player forms the third set, they must declare victory and the game ends.
+
+\SectionDivider{Frequently Asked Questions}{\faIcon{question-circle}}{Quick answers while the game is on.}{PropertyBlue}
+\section{Frequently Asked Questions}
+
+\begin{enumerate}[leftmargin=0pt,label=\textbf{\arabic*.},labelsep=0.8em,itemsep=1em]
+  \item \textbf{\faIcon{question-circle} Can I move a Wild Card once I have placed it in a property set?}\\
+  No. Once a Wild Card hits the table and its color is declared, it is locked to that set for the remainder of the game.
+
+  \item \textbf{\iconSteal\ Can I use a Steal card to take a Wild Card from an opponent?}\\
+  Yes. Wild Cards count as property. If they reside in an incomplete set, a \texttt{Steal} card may take them. Save Wilds until they complete a set for maximum safety.
+
+  \item \textbf{\faIcon{hashtag} How do I know how many cards are needed for a complete set?}\\
+  Look at the lower corner of each Property Card---the printed number tells you how many cards complete that set.
+
+  \item \textbf{\iconMoney\ What happens if I run out of Money Cards?}\\
+  You simply cannot bid until you draw more money, either during Phase~1 or via a \texttt{Draw 2} card.
+
+  \item \textbf{\iconReshuffle\ What if the entire Draw Deck runs out?}\\
+  Shuffle the Discard Pile to form a fresh Draw Deck and keep playing.
+
+  \item \textbf{\faIcon{trophy} If I win a bid, where does my money go?}\\
+  Money spent winning an auction is discarded immediately.
+
+  \item \textbf{\faIcon{hands-helping} If I lose a bid, where does my money go?}\\
+  Losing bidders reclaim all of their Money Cards back into hand. You only spend money when you win.
+
+  \item \textbf{\faIcon{gavel} Can I play a Steal card on an opponent who just won a property in the auction?}\\
+  No. Action Cards (aside from reactive \texttt{Nope!}) are only playable by the host during Phase~2 before the auction begins.
+
+  \item \textbf{\faIcon{balance-scale} What is the difference between a Steal card and a Forced Deal card?}\\
+  Monopoly Bid contains only \texttt{Steal}, which takes one card from an incomplete set. \texttt{Forced Deal} is exclusive to the \emph{Monopoly Deal} card game.
+
+  \item \textbf{\iconNope\ Can I ``Nope!'' a ``Nope!'' card?}\\
+  Absolutely. \texttt{Nope!} cards can cancel each other in succession until one goes unchallenged.
+
+  \item \textbf{\faIcon{table} Are Property Cards ever held in a player's hand?}\\
+  Never. Property Cards are public, face-up in front of the player who won them. Hands contain only Money and Action cards.
+
+  \item \textbf{\faIcon{bullhorn} How do I announce I am stealing a card?}\\
+  Clearly state both the target player and the specific card you are taking. Example: ``I play \texttt{Steal} on Player~B for their Light Blue property.''
+
+  \item \textbf{\faIcon{balance-scale-right} What happens if two players tie for the highest bid, but a third player bids lower?}\\
+  It is still a tie. Everyone retrieves their money, the property returns to the bottom of the deck, and a new auction begins immediately.
+
+  \item \textbf{\faIcon{gift} Can a player give a property card to another player for free?}\\
+  Yes. Gifting is allowed for cards in incomplete sets. Completed sets can never be traded or gifted.
+\end{enumerate}
+
+\SectionDivider{Quick Reference Cheat Sheet}{\faIcon{clipboard-check}}{Tear-out guidance for the auction table.}{DrawGold}
+\section{Quick Reference Cheat Sheet}
+
+\DropCap{K}{eep this single-page recap next to the draw deck so everyone can confirm the flow without flipping through the entire booklet.}
+
+\begin{tcolorbox}[enhanced, colback=DrawGold!10, colframe=DrawGold!60!black, title={\faIcon{sync-alt}\ Host Turn Flow}, boxrule=0.7pt, left=1.2em, right=1.2em, top=0.6em, bottom=0.6em]
+\begin{enumerate}[leftmargin=2.2em,labelsep=0.8em,itemsep=0.4em]
+  \item \textbf{Phase 1 --- Everyone Draws.} All players draw one card from the Draw Deck.
+  \item \textbf{Phase 2 --- Host Action Window.} Host alone may play any number of Action Cards; others may only respond with \texttt{Nope!}.
+  \item \textbf{Phase 3 --- Blind Auction.} Reveal the Property, secret-bid with Money Cards, then resolve high bid.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.26\linewidth}X@{}}
+Money Etiquette & Spend Money Cards only when you win the bid; losing money returns to hand. \\[0.3em]
+Completed Sets & Once complete, sets are untouchable by \texttt{Steal}, trades, or gifts. \\[0.3em]
+Wild Cards & Declare a color the moment you play it---the choice locks forever. \\[0.3em]
+Trading Call & Decide before play if gifting/trading is allowed; ``No Trading'' makes games faster. \\[0.3em]
+Auction Ties & Everyone takes money back, property cycles to bottom, host flips the next card. \\
+\end{tabularx}
+
+\vspace{2em}
+\noindent\textbf{House Rule Signature}\hfill\hrulefill\\[-0.6em]
+\hfill{\small\textit{Agree as a group before the first auction begins.}}
+
+\SectionDivider{Production Notes \& Finishes}{\faIcon{print}}{Make the booklet feel as premium as it plays.}{NopeBlack}
+\section{Production Notes \& Finishes}
+
+\DropCap{F}{or a tactile, keepsake manual, pair these print specs with the colorful layout.}
+
+\begin{itemize}[leftmargin=2.4em,labelsep=0.6em]
+  \item \textbf{Paper Stock.} Print interior pages on 120\,gsm matte or silk-coated stock; use 250\,gsm cover stock with soft-touch lamination for the covers.
+  \item \textbf{Binding.} Saddle-stitch for compact game-night booklets up to 20 pages; switch to PUR binding if you add variants or deluxe rules.
+  \item \textbf{Spot UV.} Highlight the front-cover icon row or the divider icons with glossy UV varnish for playful shine.
+  \item \textbf{Fold-Out Cheat Sheet.} Consider printing the quick-reference page on heavier stock and perforating it so players can detach and keep it at the table.
+  \item \textbf{Ink Control.} Request a rich-black mix (C60 M50 Y50 K100) for dark gradients to avoid muddy toner buildup.
+\end{itemize}
+
+\BackCover
+
+\end{document}
+
